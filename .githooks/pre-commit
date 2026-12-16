@@ -1,0 +1,11 @@
+#!/bin/sh
+# Isola Aux - blocks the commit if the fast checks fail.
+root="$(git rev-parse --show-toplevel)"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$root/scripts/check-fast.ps1" -Quiet
+rc=$?
+if [ $rc -ne 0 ]; then
+  echo ""
+  echo "Commit bloccato: correggere i controlli falliti (scripts/check-fast.ps1)."
+  exit 1
+fi
+exit 0

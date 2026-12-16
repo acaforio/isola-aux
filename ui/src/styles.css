@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/montserrat";
+
+/* Theme taken from the Isola Aux logo: night-blue sea, neon islands, thin orbits. */
+@theme {
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Montserrat Variable", "Inter Variable", sans-serif;
+
+  --color-sea-950: #070c11;
+  --color-sea-900: #0c141b; /* logo background */
+  --color-sea-850: #0f1921;
+  --color-sea-800: #132029;
+  --color-sea-750: #172631;
+  --color-sea-700: #1d2f3c;
+  --color-sea-600: #284050;
+  --color-fog-500: #6d8295;
+  --color-fog-400: #8ea2b4;
+  --color-fog-300: #b4c3d1;
+  --color-fog-100: #e8eff5;
+
+  --color-coral: #ff6a55;
+  --color-lagoon: #22c3d6;
+  --color-orchid: #b24cf2;
+  --color-palm: #3ddc7e;
+  --color-sun: #ffbf3c;
+}
+
+:root {
+  color-scheme: dark;
+  --orbit: rgba(150, 190, 220, 0.09);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-sea-900);
+  color: var(--color-fog-100);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* faint aurora of the five islands behind everything */
+.aurora {
+  background:
+    radial-gradient(60rem 30rem at 8% -10%, rgba(255, 106, 85, 0.07), transparent 60%),
+    radial-gradient(50rem 28rem at 95% 0%, rgba(34, 195, 214, 0.07), transparent 60%),
+    radial-gradient(55rem 30rem at 15% 110%, rgba(178, 76, 242, 0.06), transparent 60%),
+    radial-gradient(50rem 26rem at 90% 105%, rgba(61, 220, 126, 0.06), transparent 60%),
+    var(--color-sea-900);
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* hairline in the colours of the islands */
+.island-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff6a55 12%,
+    #b24cf2 32%,
+    #22c3d6 52%,
+    #3ddc7e 72%,
+    #ffbf3c 88%,
+    transparent
+  );
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(23, 38, 49, 0.72), rgba(15, 25, 33, 0.82));
+  backdrop-filter: blur(14px);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 162, 180, 0.18);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+input::placeholder {
+  color: var(--color-fog-500);
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.progress-shimmer {
+  background-image: linear-gradient(90deg, #ff6a55, #b24cf2, #22c3d6, #3ddc7e, #ffbf3c, #ff6a55);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* play button ring rotating while playing */
+.ring-conic {
+  background: conic-gradient(from 0deg, #ff6a55, #b24cf2, #22c3d6, #3ddc7e, #ffbf3c, #ff6a55);
+}
+.spin-slow {
+  animation: orbit-spin 6s linear infinite;
+}

@@ -1,0 +1,25 @@
+Isola Aux
+Copyright 2026 Alessandro Caforio
+https://www.linkedin.com/in/alessandrocaforio/
+
+This product is licensed under the Apache License, Version 2.0 (see the LICENSE.txt file).
+
+Isola Aux includes third-party software, each part under its own license: the full list is
+in the file LICENZE-TERZI.txt shipped with the program and in the app ("Informazioni su
+Isola Aux" window). The main components are Electron (MIT, with Chromium), Python (PSF),
+React (MIT), Signalsmith Stretch (MIT), Demucs (MIT), beat_this (MIT), lv-chordia (MIT),
+faster-whisper (MIT), librosa (ISC) and PyTorch (BSD-3-Clause).
+
+FFmpeg is included as a separate program under the GNU Lesser General Public License
+v2.1 or later, built from source for Isola Aux with LAME (LGPL), libogg and libvorbis
+(BSD) and zlib (zlib license). The license texts are in resources\runtime\ffmpeg\licenze;
+the exact source code of FFmpeg and of these libraries, with the build scripts, is
+attached to every release of Isola Aux. The Apache License 2.0 applies to the code of
+Isola Aux only.
+
+The AI models (Demucs htdemucs_6s, beat_this, Whisper small, lv-chordia) are distributed
+by their authors under the MIT license; the first three are downloaded on first use.
+
+The Isola Aux logo and icons are not covered by the Apache License 2.0: all rights
+reserved. They may be redistributed only unchanged and as part of Isola Aux; a modified
+version of the program must use its own name, logo and icons.

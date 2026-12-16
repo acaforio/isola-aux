@@ -1,0 +1,50 @@
+# --- Strumenti e ambienti locali (ricreati da scripts/setup.ps1) ---
+/tools/
+/.venv/
+/node_modules/
+**/node_modules/
+/.cache/
+
+# --- Dati, brani, log, temporanei ---
+/data/
+/logs/
+/temp/
+
+# --- Build e installer ---
+/dist/
+/build/
+**/dist/
+**/out/
+*.spec
+
+# --- File audio/video e modelli: mai nel repo ---
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.mp4
+*.mkv
+*.webm
+*.th
+*.pt
+*.onnx
+*.ckpt
+*.safetensors
+# eccezione: piccoli file di test generati e versionati di proposito
+!tests/fixtures/small/*.wav
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Varie ---
+.env
+.env.*
+*.log
+Thumbs.db
+desktop.ini
+

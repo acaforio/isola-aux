@@ -1,0 +1,61 @@
+[project]
+name = "isola-aux-backend"
+version = "0.0.0"
+description = "Isola Aux - backend di elaborazione audio (separazione, analisi, export)"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy>=1.26,<3",
+    "soundfile>=0.12",
+    "torch==2.5.1",
+    "torchaudio==2.5.1",
+    "demucs==4.0.1",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "beat-this>=1.1",
+    "librosa>=0.11.0",
+    "lv-chordia>=1.1.0",
+    "faster-whisper>=1.2.1",
+    "python-stretch>=0.3.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+    "pytest>=8",
+    "httpx>=0.27",
+]
+
+[tool.uv]
+package = false
+default-groups = [
+    "dev",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["tools", ".cache", "data", "temp", "logs", "node_modules", "dist", "pubblico"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+addopts = "--basetemp=temp/pytest"
+pythonpath = [
+    "backend",
+]
+markers = [
+    "slow: test lenti (modelli AI, brani interi) - esclusi dai controlli rapidi",
+]

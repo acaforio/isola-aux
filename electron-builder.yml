@@ -1,0 +1,60 @@
+# Isola Aux - packaging (electron-builder). Built by scripts/build-portable.ps1.
+# The UI and the main process are already bundled by Vite/esbuild (dist/ui, dist/app):
+# no node_modules go into the package. The backend runtime (Python, libraries, ffmpeg)
+# is built by scripts/build-runtime.ps1 into dist/runtime and copied to resources/runtime.
+appId: it.isolaaux.app
+productName: Isola Aux
+copyright: Copyright 2026 Alessandro Caforio (Apache License 2.0)
+directories:
+  output: dist/pacchetti
+  buildResources: app/assets
+files:
+  - dist/app/**
+  - dist/ui/**
+  - package.json
+  - "!**/*.map"
+  - "!node_modules/**"
+# next to Isola Aux.exe: our license, the attribution notice, the third-party licenses and
+# the terms of use (dist/licenze is written by scripts/prepara-testi.ps1 in the build scripts)
+extraFiles:
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: NOTICE
+    to: NOTICE.txt
+  - from: dist/licenze/LICENZE-TERZI.txt
+    to: LICENZE-TERZI.txt
+  - from: dist/licenze/CONDIZIONI-D-USO.txt
+    to: CONDIZIONI-D-USO.txt
+extraResources:
+  - from: dist/runtime
+    to: runtime
+asar: true
+npmRebuild: false
+electronLanguages:
+  - it
+  - en-US
+win:
+  # dir: the portable folder (build-portable.ps1); the installer passes "--win nsis"
+  target: dir
+  icon: app/assets/icon.ico
+# Installer (scripts/build-installer.ps1): guided, in Italian, per user by default (no
+# administrator needed) with the choice of the program folder; the song folders are chosen
+# by the app's own wizard on first start. Not signed: SmartScreen asks once.
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerLanguages:
+    - it_IT
+  language: "1040"
+  # license page: the terms of use, then the Apache License 2.0
+  license: dist/licenze/LICENZA-INSTALLER.txt
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Isola Aux
+  uninstallDisplayName: Isola Aux
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  differentialPackage: false
+  include: app/installer.nsh
+  artifactName: IsolaAux-Setup-${version}.${ext}

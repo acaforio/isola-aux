@@ -1,0 +1,4 @@
+# uv settings: keep everything inside the project root.
+# The Python install dir has no uv.toml key: it is set by UV_PYTHON_INSTALL_DIR in scripts/env.ps1.
+cache-dir = ".cache/uv"
+python-preference = "only-managed"

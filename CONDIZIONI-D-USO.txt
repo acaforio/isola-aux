@@ -1,0 +1,9 @@
+Isola Aux - Uso consentito e responsabilità
+
+Isola Aux è un programma gratuito pensato per lo studio musicale personale e non commerciale.
+
+- Usalo solo con brani e video che possiedi o che hai il diritto di usare (CD e file acquistati, registrazioni tue, brani con licenza libera).
+- Isola Aux non fornisce né distribuisce musica: sei tu a scegliere i file da importare, e sei responsabile del rispetto del diritto d'autore e delle condizioni d'uso dei siti da cui provengono.
+- Non pubblicare, condividere o vendere tracce separate, mix, basi o export ottenuti da brani protetti senza il permesso di chi ne ha i diritti.
+- L'app usa internet solo per scaricare i modelli AI e per cercare i testi su LRCLIB (inviando artista e titolo).
+- Il programma è fornito "così com'è", senza garanzie (licenza Apache 2.0). L'autore non risponde di danni né dell'uso illecito che altri ne facciano.
