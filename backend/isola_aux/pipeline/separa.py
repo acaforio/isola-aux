@@ -17,6 +17,7 @@ import soundfile as sf
 from .. import models
 from ..ffmpeg import SAMPLE_RATE
 from ..progress import Progress
+from ..slim import install_placeholders
 from ..song import STEMS, read_meta, write_meta
 
 log = logging.getLogger(__name__)
@@ -57,6 +58,7 @@ _model_cache: dict[str, object] = {}
 
 def _load_model(progress: Progress | None = None):
     if MODEL_NAME not in _model_cache:
+        install_placeholders()
         from demucs.pretrained import get_model
 
         models.ensure("separazione", progress)  # first use: download with progress
@@ -70,6 +72,8 @@ def _load_model(progress: Progress | None = None):
 def separate_array(audio: np.ndarray, progress: Progress | None = None) -> dict[str, np.ndarray]:
     """Separate a (n, 2) float32 array. Returns {stem: (n, 2) float32}."""
     import torch
+
+    install_placeholders()
     from demucs.apply import apply_model
 
     progress = progress or Progress()

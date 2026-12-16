@@ -17,7 +17,7 @@ export function termsPoints(link: boolean): string[] {
   // what goes on the internet: without and (if there is such an extension) with the links
   const internet = [
     "L'app usa internet solo per scaricare i modelli AI e per cercare i testi su LRCLIB " +
-      "(inviando artista e titolo).",
+      "(inviando artista, titolo e durata).",
   ];
   return [
     "Usalo solo con brani e video che possiedi o che hai il diritto di usare (CD e file " +

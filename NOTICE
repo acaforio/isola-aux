@@ -14,11 +14,20 @@ FFmpeg is included as a separate program under the GNU Lesser General Public Lic
 v2.1 or later, built from source for Isola Aux with LAME (LGPL), libogg and libvorbis
 (BSD) and zlib (zlib license). The license texts are in resources\runtime\ffmpeg\licenze;
 the exact source code of FFmpeg and of these libraries, with the build scripts, is
-attached to every release of Isola Aux. The Apache License 2.0 applies to the code of
-Isola Aux only.
+attached to every release of Isola Aux.
 
-The AI models (Demucs htdemucs_6s, beat_this, Whisper small, lv-chordia) are distributed
-by their authors under the MIT license; the first three are downloaded on first use.
+libsndfile (LGPL v2.1 or later, with FLAC, Opus, libogg and libvorbis, BSD) is also built
+from source for Isola Aux, and libsoxr (LGPL v2.1 or later) comes with python-soxr: their
+source code is attached to every release too. These libraries are separate files and can be
+replaced with modified versions. PyTorch and CTranslate2 include Intel OpenMP and oneMKL,
+under the Intel license in resources\runtime\licenze\intel-openmp-mkl.txt.
+
+The Apache License 2.0 applies to the code of Isola Aux only.
+
+The AI models beat_this, Whisper small and lv-chordia are distributed by their authors under
+the MIT license. The weights of Demucs htdemucs_6s are NOT covered by the MIT license of the
+Demucs code: their author allows them for scientific purposes only. The AI models are not
+part of the packages (except lv-chordia): they are downloaded on first use.
 
 The Isola Aux logo and icons are not covered by the Apache License 2.0: all rights
 reserved. They may be redistributed only unchanged and as part of Isola Aux; a modified

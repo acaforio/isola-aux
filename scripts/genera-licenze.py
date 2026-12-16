@@ -50,7 +50,8 @@ KNOWN = {
     "OFL-1.1",
     "LGPL-2.0-or-later",
     "LGPL-2.1-or-later",
-    "LGPL-3.0-or-later",
+    "LicenseRef-Intel",
+    "LicenseRef-solo-ricerca",  # AI model weights, see MODELS
 }  # no GPL: the packages must stay free of GPL components (FFmpeg is our LGPL build)
 
 # Packages whose metadata has no clean SPDX id, checked by hand on their LICENSE file.
@@ -124,13 +125,42 @@ PROGRAMS = [
         "url": "https://zlib.net",
         "note": FFMPEG_NOTE,
     },
+    {
+        "name": "libsndfile",
+        "version": "1.2.2",
+        "license": "LGPL-2.1-or-later",
+        "url": "https://libsndfile.github.io/libsndfile/",
+        "note": "compilata da noi, con i sorgenti allegati alla release",
+    },
+    {
+        "name": "FLAC",
+        "version": "1.5.0",
+        "license": "BSD-3-Clause",
+        "url": "https://xiph.org/flac/",
+        "note": "dentro libsndfile (con libogg e libvorbis)",
+    },
+    {
+        "name": "Opus",
+        "version": "1.5.2",
+        "license": "BSD-3-Clause",
+        "url": "https://opus-codec.org",
+        "note": "dentro libsndfile",
+    },
+    {
+        "name": "Intel OpenMP e oneMKL",
+        "license": "LicenseRef-Intel",
+        "url": "https://www.intel.com/oneapi",
+        "note": "dentro PyTorch e CTranslate2; testo in licenze/intel-openmp-mkl.txt",
+    },
 ]
 MODELS = [
     {
+        # the code is MIT, the trained weights are not: the author says "only for scientific
+        # purposes" (github.com/facebookresearch/demucs/issues/327)
         "name": "Demucs htdemucs_6s",
-        "license": "MIT",
+        "license": "LicenseRef-solo-ricerca",
         "url": "https://github.com/facebookresearch/demucs",
-        "note": "separazione degli stem (scaricato al primo uso)",
+        "note": "separazione degli stem (scaricato al primo uso); solo il codice di Demucs è MIT",
     },
     {
         "name": "beat_this (final0)",
@@ -177,6 +207,7 @@ def python_components() -> list[dict]:
     """The app's Python dependencies and everything they pull in (markers evaluated here)."""
     pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     shipped = list(pyproject["project"]["dependencies"])
+    left_out = {canonicalize_name(n) for n in pyproject["tool"]["uv"]["exclude-dependencies"]}
     todo = [(Requirement(r), "") for r in shipped]
     found: dict[str, md.Distribution] = {}
     while todo:
@@ -184,6 +215,8 @@ def python_components() -> list[dict]:
         if req.marker and not req.marker.evaluate({"extra": extra}):
             continue
         name = canonicalize_name(req.name)
+        if name in left_out:
+            continue
         extras_seen = name in found
         if not extras_seen:
             found[name] = md.distribution(req.name)
@@ -274,8 +307,18 @@ def notices_text(data: dict) -> str:
         "Le licenze complete delle librerie Python sono nelle cartelle *.dist-info",
         "di resources\\runtime\\python\\Lib\\site-packages; quelle di Electron e Chromium",
         "nei file LICENSE.electron.txt e LICENSES.chromium.html; quelle di FFmpeg e delle",
-        "sue librerie in resources\\runtime\\ffmpeg\\licenze; quella di Python in",
-        "resources\\runtime\\python\\LICENSE.txt.",
+        "sue librerie in resources\\runtime\\ffmpeg\\licenze; quelle di libsndfile in",
+        "site-packages\\_soundfile_data; quella di Python in",
+        "resources\\runtime\\python\\LICENSE.txt; altre in resources\\runtime\\licenze.",
+        "",
+        "I sorgenti dei componenti LGPL (FFmpeg, LAME, libsndfile, soxr) sono allegati a ogni",
+        "release di Isola Aux. Queste librerie si possono sostituire con versioni modificate:",
+        "sono file separati (ffmpeg.exe, ffprobe.exe, libsndfile_x64.dll, soxr_ext*.pyd).",
+        "",
+        "PyTorch e CTranslate2 contengono componenti Intel (OpenMP: libiomp5md.dll, e oneMKL),",
+        "soggetti alla licenza in resources\\runtime\\licenze\\intel-openmp-mkl.txt: non e'",
+        "permesso decodificarli, decompilarli o disassemblarli, e valgono le limitazioni di",
+        "responsabilita' scritte in quella licenza.",
         "",
     ]
     for group in data["groups"]:

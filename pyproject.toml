@@ -27,6 +27,9 @@ dev = [
 
 [tool.uv]
 package = false
+# never installed nor shipped: "av" carries GPL codecs (x264, x265), "lameenc" another LAME;
+# faster-whisper and Demucs import them without needing them here (isola_aux/slim.py)
+exclude-dependencies = ["av", "lameenc"]
 default-groups = [
     "dev",
 ]

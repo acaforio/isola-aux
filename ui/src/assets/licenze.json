@@ -52,6 +52,33 @@
           "license": "Zlib",
           "url": "https://zlib.net",
           "note": "dentro FFmpeg (compilato da noi, sorgenti allegati alla release)"
+        },
+        {
+          "name": "libsndfile",
+          "version": "1.2.2",
+          "license": "LGPL-2.1-or-later",
+          "url": "https://libsndfile.github.io/libsndfile/",
+          "note": "compilata da noi, con i sorgenti allegati alla release"
+        },
+        {
+          "name": "FLAC",
+          "version": "1.5.0",
+          "license": "BSD-3-Clause",
+          "url": "https://xiph.org/flac/",
+          "note": "dentro libsndfile (con libogg e libvorbis)"
+        },
+        {
+          "name": "Opus",
+          "version": "1.5.2",
+          "license": "BSD-3-Clause",
+          "url": "https://opus-codec.org",
+          "note": "dentro libsndfile"
+        },
+        {
+          "name": "Intel OpenMP e oneMKL",
+          "license": "LicenseRef-Intel",
+          "url": "https://www.intel.com/oneapi",
+          "note": "dentro PyTorch e CTranslate2; testo in licenze/intel-openmp-mkl.txt"
         }
       ]
     },
@@ -60,9 +87,9 @@
       "items": [
         {
           "name": "Demucs htdemucs_6s",
-          "license": "MIT",
+          "license": "LicenseRef-solo-ricerca",
           "url": "https://github.com/facebookresearch/demucs",
-          "note": "separazione degli stem (scaricato al primo uso)"
+          "note": "separazione degli stem (scaricato al primo uso); solo il codice di Demucs è MIT"
         },
         {
           "name": "beat_this (final0)",
@@ -156,11 +183,6 @@
           "name": "audioread",
           "version": "3.1.0",
           "license": "MIT"
-        },
-        {
-          "name": "av",
-          "version": "18.1.1",
-          "license": "BSD-3-Clause"
         },
         {
           "name": "beat-this",
@@ -301,11 +323,6 @@
           "name": "julius",
           "version": "0.2.8",
           "license": "MIT"
-        },
-        {
-          "name": "lameenc",
-          "version": "1.9.0",
-          "license": "LGPL-3.0-or-later"
         },
         {
           "name": "lazy-loader",

@@ -31,6 +31,10 @@ Get-ChildItem -Recurse -Directory -Filter '__pycache__' (Join-Path $root 'dist\r
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'copia-ffmpeg.ps1')
 if ($LASTEXITCODE -ne 0) { throw 'copia di FFmpeg non riuscita' }
 
+# native libraries: nothing GPL, nothing undeclared, missing license texts added
+& (Join-Path $root '.venv\Scripts\python.exe') (Join-Path $root 'scripts\componenti-nativi.py') (Join-Path $root 'dist\runtime')
+if ($LASTEXITCODE -ne 0) { throw 'librerie native del runtime da controllare' }
+
 # Python files compiled with neutral paths, then a search for traces of this PC
 & (Join-Path $root '.venv\Scripts\python.exe') (Join-Path $root 'scripts\compila-neutro.py') (Join-Path $root 'dist\runtime')
 if ($LASTEXITCODE -ne 0) { throw 'il runtime contiene percorsi di questo PC' }

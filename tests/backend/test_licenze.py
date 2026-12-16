@@ -77,4 +77,17 @@ def test_notices_text_has_every_ui_license_text():
     for item in data["groups"][2]["items"]:
         assert f"--- {item['name']} {item['version']}" in text
     assert text.count("Permission is hereby granted") >= 5  # the MIT ones
-    assert "GPL-3.0-or-later" in text
+    assert "intel-openmp-mkl.txt" in text
+    assert "libsndfile" in text
+
+
+def test_nothing_in_the_list_is_gpl():
+    for group in gen.components()["groups"]:
+        for item in group["items"]:
+            assert not item["license"].startswith(("GPL", "AGPL")), item["name"]
+
+
+def test_demucs_weights_are_not_declared_mit():
+    demucs = next(m for m in gen.MODELS if "Demucs" in m["name"])
+    assert demucs["license"] != "MIT"
+    assert "NOT covered by the MIT license" in (ROOT / "NOTICE").read_text(encoding="utf-8")

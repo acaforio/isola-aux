@@ -50,7 +50,7 @@ Isola Aux is a free program made for personal, non-commercial music study. This 
 - Use it only with songs and videos that you own or have the right to use (CDs and files you bought, your own recordings, freely licensed music).
 - Isola Aux does not provide or distribute music: you choose the files to import, and you are responsible for respecting copyright and the terms of use of the sites they come from.
 - Do not publish, share or sell separated tracks, mixes, backing tracks or exports made from protected songs without permission from the rights holders.
-- The app uses the internet only to download the AI models and to search for lyrics on LRCLIB (sending artist and title).
+- The app uses the internet only to download the AI models and to search for lyrics on LRCLIB (sending artist, title and duration).
 - The program is provided "as is", without warranties (Apache License 2.0). The author is not liable for damages or for unlawful use by others.
 
 ## Privacy
@@ -67,7 +67,7 @@ How it is made: React and TypeScript interface (`ui/`) inside Electron (`app/`),
 
 - The code of Isola Aux is released under the [Apache License 2.0](LICENSE). Author: [Alessandro Caforio](https://www.linkedin.com/in/alessandrocaforio/).
 - **Logo and icons** are not covered by the Apache license: all rights reserved (see [NOTICE](NOTICE)). A modified version must use its own name, logo and icons.
-- **FFmpeg** is included as a separate program under the LGPL 2.1 or later; its exact sources, with the build scripts, are attached to every release.
+- **FFmpeg** is included as a separate program under the LGPL 2.1 or later; its exact sources, with the build scripts, are attached to every release, together with those of libsndfile and soxr (LGPL).
 - The list of all third-party components is in the app (click the logo) and in the program's `LICENZE-TERZI.txt` file.
 
 ---
@@ -105,7 +105,7 @@ Isola Aux è un programma gratuito pensato per lo studio musicale personale e no
 - Usalo solo con brani e video che possiedi o che hai il diritto di usare (CD e file acquistati, registrazioni tue, brani con licenza libera).
 - Isola Aux non fornisce né distribuisce musica: sei tu a scegliere i file da importare, e sei responsabile del rispetto del diritto d'autore e delle condizioni d'uso dei siti da cui provengono.
 - Non pubblicare, condividere o vendere tracce separate, mix, basi o export ottenuti da brani protetti senza il permesso di chi ne ha i diritti.
-- L'app usa internet solo per scaricare i modelli AI e per cercare i testi su LRCLIB (inviando artista e titolo).
+- L'app usa internet solo per scaricare i modelli AI e per cercare i testi su LRCLIB (inviando artista, titolo e durata).
 - Il programma è fornito "così com'è", senza garanzie (licenza Apache 2.0). L'autore non risponde di danni né dell'uso illecito che altri ne facciano.
 
 ## Privacy
@@ -121,9 +121,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1           
 .\avvia.bat                                                                      # avvia l'app
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-fast.ps1       # controlli e test
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-ffmpeg.ps1     # FFmpeg LGPL per i pacchetti
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-sndfile.ps1    # libsndfile per i pacchetti
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-portable.ps1   # versione portable
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-installer.ps1  # installer
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sorgenti-ffmpeg.ps1  # sorgenti di FFmpeg da allegare
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sorgenti-lgpl.ps1    # sorgenti dei componenti LGPL da allegare
 ```
 
 Com'è fatto: interfaccia in React e TypeScript (`ui/`) dentro Electron (`app/`), motore audio in un AudioWorklet con Signalsmith Stretch, elaborazione in Python con FastAPI (`backend/`).
@@ -132,5 +133,5 @@ Com'è fatto: interfaccia in React e TypeScript (`ui/`) dentro Electron (`app/`)
 
 - Il codice di Isola Aux è distribuito con licenza [Apache 2.0](LICENSE). Autore: [Alessandro Caforio](https://www.linkedin.com/in/alessandrocaforio/).
 - **Logo e icone** non fanno parte della licenza Apache: tutti i diritti riservati (vedi [NOTICE](NOTICE)). Una versione modificata deve usare nome, logo e icone propri.
-- **FFmpeg** è incluso come programma separato con licenza LGPL 2.1 o successiva; i sorgenti esatti, con gli script per ricompilarlo, sono allegati a ogni release.
+- **FFmpeg** è incluso come programma separato con licenza LGPL 2.1 o successiva; i sorgenti esatti, con gli script per ricompilarlo, sono allegati a ogni release, insieme a quelli di libsndfile e soxr (LGPL).
 - L'elenco di tutti i componenti di terzi è nell'app (clic sul logo) e nel file `LICENZE-TERZI.txt` del programma.

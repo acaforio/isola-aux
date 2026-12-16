@@ -45,14 +45,15 @@ from .. import __version__, models
 from ..analysis import read_analysis, write_sections
 from ..paths import get_paths
 from ..progress import Progress
+from ..slim import install_placeholders
 from ..song import read_meta
 
 log = logging.getLogger(__name__)
 
 ALGORITHM_VERSION = 1
 LRCLIB_API = "https://lrclib.net/api"
-# generic client name, as LRCLIB asks (no personal data)
-USER_AGENT = f"IsolaAux/{__version__} (app personale, https://lrclib.net)"
+# name, version and project page, as LRCLIB asks (no data about who is using the app)
+USER_AGENT = f"IsolaAux/{__version__} (https://github.com/acaforio/isola-aux)"
 # a synced text is used as it is only for a version this close in length
 DURATION_TOLERANCE = 3.0
 WHISPER_MODEL = "small"
@@ -235,6 +236,7 @@ def _whisper(model_dir: Path, progress: Progress | None = None) -> Any:
     global _model
     with _model_lock:
         if _model is None:
+            install_placeholders()
             from faster_whisper import WhisperModel  # heavy import, only when needed
 
             # first use: download with progress; then a local folder, never the network
@@ -251,6 +253,7 @@ def _whisper(model_dir: Path, progress: Progress | None = None) -> Any:
 
 def whisper_id() -> str:
     try:
+        install_placeholders()
         from faster_whisper import __version__ as ver
     except ImportError:  # pragma: no cover
         ver = "?"
