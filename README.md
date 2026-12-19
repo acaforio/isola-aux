@@ -43,6 +43,29 @@ On first start the app downloads the AI models (about 600 MB, only once); after 
 
 The app has no paid digital signature, so Windows may show "Windows protected your PC". Download it only from this page; to start it: *More info → Run anyway*.
 
+## Free, with no earnings
+
+Isola Aux is free and will stay free. It is a personal project, shared because it may be useful to other musicians: the author does not earn anything from it and does not want to.
+
+- No price, no paid version, no ads.
+- **No donations are requested**: there is no "donate" or "buy me a coffee" button, here or in the app.
+- No data collection (see [Privacy](#privacy)).
+
+## The separation model (Demucs) and its license
+
+To separate the instruments Isola Aux uses **Demucs `htdemucs_6s`** by Meta AI. Demucs has two parts, with different licenses:
+
+- the **code** is free software under the MIT license;
+- the **weights**, that is the trained model, are **not** covered by the MIT license, and their license is not clear. In 2022 the author wrote that they are provided "only for scientific purposes" ([issue 327](https://github.com/facebookresearch/demucs/issues/327)); in 2026 he wrote that for the 6-stem model a non-commercial license (CC BY-NC) "likely" applies ([Demucs README](https://github.com/adefossez/demucs#license)).
+
+That is why:
+
+- Isola Aux **does not contain or distribute** the Demucs weights: on first start the app downloads them directly from Meta's server to your PC;
+- Isola Aux is free and non-commercial, and you should use it in a non-commercial way too;
+- **if the license of the weights becomes clearer** and does not allow this use, or if their authors ask for it, this publication will be reconsidered: the model will be replaced, or the program withdrawn.
+
+To report a problem, open an [issue](../../issues) on this page.
+
 ## Permitted use and responsibility
 
 Isola Aux is a free program made for personal, non-commercial music study. This is a translation: the [Italian text](#uso-consentito-e-responsabilità) is the one shown in the app.
@@ -68,6 +91,7 @@ How it is made: React and TypeScript interface (`ui/`) inside Electron (`app/`),
 - The code of Isola Aux is released under the [Apache License 2.0](LICENSE). Author: [Alessandro Caforio](https://www.linkedin.com/in/alessandrocaforio/).
 - **Logo and icons** are not covered by the Apache license: all rights reserved (see [NOTICE](NOTICE)). A modified version must use its own name, logo and icons.
 - **FFmpeg** is included as a separate program under the LGPL 2.1 or later; its exact sources, with the build scripts, are attached to every release, together with those of libsndfile and soxr (LGPL).
+- **AI models**, downloaded on first use and not part of the packages (except lv-chordia): Demucs `htdemucs_6s` (weights with an unclear license, see [above](#the-separation-model-demucs-and-its-license)), beat_this, Whisper small and lv-chordia (MIT, as declared by their authors).
 - The list of all third-party components is in the app (click the logo) and in the program's `LICENZE-TERZI.txt` file.
 
 ---
@@ -97,6 +121,29 @@ Serve Windows 10 o 11 a 64 bit. Nella pagina [Releases](../../releases) ci sono 
 Al primo avvio l'app scarica i modelli AI (circa 600 MB, una volta sola); poi funziona anche senza internet. Non serve una scheda video: la separazione usa il processore e richiede qualche minuto per brano.
 
 Il programma non ha una firma digitale a pagamento, quindi Windows può mostrare l'avviso "PC protetto da Windows". Scaricalo solo da questa pagina; per avviarlo: *Ulteriori informazioni → Esegui comunque*.
+
+## Gratis e senza guadagni
+
+Isola Aux è gratuito e resterà gratuito. È un progetto personale, condiviso perché può essere utile ad altri musicisti: l'autore non ci guadagna nulla e non vuole guadagnarci.
+
+- Nessun prezzo, nessuna versione a pagamento, nessuna pubblicità.
+- **Nessuna donazione è richiesta**: non c'è un pulsante "dona" od "offrimi un caffè", né qui né nell'app.
+- Nessuna raccolta di dati (vedi [Privacy](#privacy-1)).
+
+## Il modello di separazione (Demucs) e la sua licenza
+
+Per separare gli strumenti Isola Aux usa **Demucs `htdemucs_6s`** di Meta AI. Demucs ha due parti, con licenze diverse:
+
+- il **codice** è software libero con licenza MIT;
+- i **pesi**, cioè il modello già addestrato, **non** sono coperti dalla licenza MIT e la loro licenza non è chiara. Nel 2022 l'autore ha scritto che sono forniti "solo per scopi scientifici" ([issue 327](https://github.com/facebookresearch/demucs/issues/327)); nel 2026 ha scritto che per il modello a 6 tracce vale "probabilmente" una licenza non commerciale (CC BY-NC) ([README di Demucs](https://github.com/adefossez/demucs#license)).
+
+Per questo:
+
+- Isola Aux **non contiene e non distribuisce** i pesi di Demucs: al primo avvio l'app li scarica direttamente dal server di Meta sul tuo PC;
+- Isola Aux è gratuito e non commerciale, e anche tu devi usarlo in modo non commerciale;
+- **se la licenza dei pesi diventerà più chiara** e non permetterà questo uso, o se i loro autori lo chiederanno, questa pubblicazione verrà rimessa in discussione: il modello verrà sostituito, oppure il programma ritirato.
+
+Per segnalare un problema apri una [issue](../../issues) in questa pagina.
 
 ## Uso consentito e responsabilità
 
@@ -134,4 +181,5 @@ Com'è fatto: interfaccia in React e TypeScript (`ui/`) dentro Electron (`app/`)
 - Il codice di Isola Aux è distribuito con licenza [Apache 2.0](LICENSE). Autore: [Alessandro Caforio](https://www.linkedin.com/in/alessandrocaforio/).
 - **Logo e icone** non fanno parte della licenza Apache: tutti i diritti riservati (vedi [NOTICE](NOTICE)). Una versione modificata deve usare nome, logo e icone propri.
 - **FFmpeg** è incluso come programma separato con licenza LGPL 2.1 o successiva; i sorgenti esatti, con gli script per ricompilarlo, sono allegati a ogni release, insieme a quelli di libsndfile e soxr (LGPL).
+- **Modelli AI**, scaricati al primo uso e non compresi nei pacchetti (tranne lv-chordia): Demucs `htdemucs_6s` (pesi con licenza non chiara, vedi [sopra](#il-modello-di-separazione-demucs-e-la-sua-licenza)), beat_this, Whisper small e lv-chordia (MIT, come dichiarato dai loro autori).
 - L'elenco di tutti i componenti di terzi è nell'app (clic sul logo) e nel file `LICENZE-TERZI.txt` del programma.

@@ -26,8 +26,11 @@ The Apache License 2.0 applies to the code of Isola Aux only.
 
 The AI models beat_this, Whisper small and lv-chordia are distributed by their authors under
 the MIT license. The weights of Demucs htdemucs_6s are NOT covered by the MIT license of the
-Demucs code: their author allows them for scientific purposes only. The AI models are not
-part of the packages (except lv-chordia): they are downloaded on first use.
+Demucs code, and their license is not clear: in 2022 their author wrote that they are provided
+only for scientific purposes, in 2026 that a non-commercial license (CC BY-NC) likely applies.
+Isola Aux is free and non-commercial, and does not distribute these weights: the program
+downloads them from Meta's server on first use. The AI models are not part of the packages
+(except lv-chordia): they are downloaded on first use.
 
 The Isola Aux logo and icons are not covered by the Apache License 2.0: all rights
 reserved. They may be redistributed only unchanged and as part of Isola Aux; a modified

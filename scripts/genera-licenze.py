@@ -51,7 +51,7 @@ KNOWN = {
     "LGPL-2.0-or-later",
     "LGPL-2.1-or-later",
     "LicenseRef-Intel",
-    "LicenseRef-solo-ricerca",  # AI model weights, see MODELS
+    "LicenseRef-non-commerciale",  # AI model weights, see MODELS
 }  # no GPL: the packages must stay free of GPL components (FFmpeg is our LGPL build)
 
 # Packages whose metadata has no clean SPDX id, checked by hand on their LICENSE file.
@@ -155,12 +155,17 @@ PROGRAMS = [
 ]
 MODELS = [
     {
-        # the code is MIT, the trained weights are not: the author says "only for scientific
-        # purposes" (github.com/facebookresearch/demucs/issues/327)
+        # the code is MIT, the trained weights are not and their license is unclear: "only for
+        # scientific purposes" (github.com/facebookresearch/demucs/issues/327, 2022), "likely
+        # CC-NC-BY" for the 6-stem model (README of github.com/adefossez/demucs, 2026)
         "name": "Demucs htdemucs_6s",
-        "license": "LicenseRef-solo-ricerca",
+        "license": "LicenseRef-non-commerciale",
         "url": "https://github.com/facebookresearch/demucs",
-        "note": "separazione degli stem (scaricato al primo uso); solo il codice di Demucs è MIT",
+        "note": (
+            "separazione degli stem (scaricato al primo uso dal server di Meta); solo il codice"
+            " di Demucs è MIT, la licenza dei pesi non è chiara: probabilmente solo uso non"
+            " commerciale"
+        ),
     },
     {
         "name": "beat_this (final0)",

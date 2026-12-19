@@ -52,6 +52,24 @@ def test_clean_removes_what_never_ships(tmp_path):
     assert left == {"avro", "ctranslate2", "ctranslate2/ctranslate2.dll"}
 
 
+def test_replacing_libsndfile_never_touches_hard_linked_files(tmp_path):
+    # the files of a package may be hard links to .venv and to the cache
+    built = tmp_path / "built"
+    (built / "bin").mkdir(parents=True)
+    (built / "licenze").mkdir()
+    (built / "bin" / "libsndfile_x64.dll").write_bytes(b"ours")
+    (built / "licenze" / "libsndfile-LGPL-2.1.txt").write_text("LGPL")
+    (built / "COMPILAZIONE.txt").write_text("info")
+    shared = tmp_path / "shared.dll"
+    shared.write_bytes(b"original")
+    data = tmp_path / "site" / "_soundfile_data"
+    data.mkdir(parents=True)
+    (data / "libsndfile_x64.dll").hardlink_to(shared)
+    nat.replace_sndfile(tmp_path / "site", built)
+    assert (data / "libsndfile_x64.dll").read_bytes() == b"ours"
+    assert shared.read_bytes() == b"original"
+
+
 def test_lockfile_leaves_out_the_libraries():
     # the packages are built from uv.lock (uv warns that uv.toml wins over [tool.uv])
     lock = tomllib.loads((PROJECT_ROOT / "uv.lock").read_text(encoding="utf-8"))

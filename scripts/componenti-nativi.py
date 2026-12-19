@@ -82,16 +82,22 @@ def clean(site: Path) -> list[str]:
     return gone
 
 
+def _replace(source: Path, target: Path) -> None:
+    """Copy over ``target`` as a new file: it may be a hard link shared with .venv."""
+    target.unlink(missing_ok=True)
+    shutil.copyfile(source, target)
+
+
 def replace_sndfile(site: Path, built: Path = SNDFILE) -> None:
     source = built / "bin" / "libsndfile_x64.dll"
     if not source.is_file():
         raise SystemExit(f"{source} non trovata: eseguire scripts\\build-sndfile.ps1")
     target = site / "_soundfile_data"
-    shutil.copyfile(source, target / "libsndfile_x64.dll")
-    shutil.copyfile(built / "licenze" / "libsndfile-LGPL-2.1.txt", target / "COPYING")
-    shutil.copyfile(built / "COMPILAZIONE.txt", target / "COMPILAZIONE.txt")
+    _replace(source, target / "libsndfile_x64.dll")
+    _replace(built / "licenze" / "libsndfile-LGPL-2.1.txt", target / "COPYING")
+    _replace(built / "COMPILAZIONE.txt", target / "COMPILAZIONE.txt")
     for text in (built / "licenze").glob("*-BSD.txt"):
-        shutil.copyfile(text, target / text.name)
+        _replace(text, target / text.name)
 
 
 def plain_name(name: str) -> str:

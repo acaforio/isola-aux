@@ -34,10 +34,12 @@ if (Test-Path $marker) { Remove-Item -Force $marker }
 
 # 2. Locked app dependencies (no dev group), from the uv cache when possible
 # (compiled later, with neutral paths, by compila-neutro.py in the package scripts)
+# --link-mode copy: by default uv hard-links the files of its cache, the same ones .venv uses.
+# Changing a file of the package would change .venv too, and an open app would lock it.
 $req = Join-Path $env:TEMP 'runtime-requirements.txt'
 & $uv export --frozen --no-dev --no-hashes --no-emit-project --no-header -o $req | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'uv export non riuscito' }
-& $uv pip install --python (Join-Path $py 'python.exe') --no-deps `
+& $uv pip install --python (Join-Path $py 'python.exe') --no-deps --link-mode copy `
     --index-strategy unsafe-best-match `
     --extra-index-url https://download.pytorch.org/whl/cpu `
     -r $req

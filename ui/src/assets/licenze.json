@@ -87,9 +87,9 @@
       "items": [
         {
           "name": "Demucs htdemucs_6s",
-          "license": "LicenseRef-solo-ricerca",
+          "license": "LicenseRef-non-commerciale",
           "url": "https://github.com/facebookresearch/demucs",
-          "note": "separazione degli stem (scaricato al primo uso); solo il codice di Demucs è MIT"
+          "note": "separazione degli stem (scaricato al primo uso dal server di Meta); solo il codice di Demucs è MIT, la licenza dei pesi non è chiara: probabilmente solo uso non commerciale"
         },
         {
           "name": "beat_this (final0)",
